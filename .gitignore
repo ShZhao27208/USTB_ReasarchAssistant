@@ -1,7 +1,8 @@
 # 密钥与本地文件，不提交
 assets/js/config.local.js
 
-# 本地预览截图
+# 本地预览截图（验证时生成，不入库）
+_*.png
 _preview_*.png
 _t_*.png
 

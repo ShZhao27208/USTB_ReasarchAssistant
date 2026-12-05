@@ -832,13 +832,7 @@ const PAGES = {
   '#/history': { title: '', view: viewHistory },
   '#/favorites': { title: '', view: viewFavorites },
   '#/plans': { title: '', view: viewPlans },
-  '#/apikey': { title: '', view: viewApiKey },
-  '#/incompat': { title: '', view: () => window.TOOLS_UI.incompat() },
-  '#/risk': { title: '', view: () => window.TOOLS_UI.risk() },
-  '#/waste': { title: '', view: () => window.TOOLS_UI.waste() },
-  '#/gas': { title: '', view: () => window.TOOLS_UI.gas() },
-  '#/prep': { title: '', view: () => window.TOOLS_UI.prep() },
-  '#/control': { title: '', view: () => window.TOOLS_UI.control() }
+  '#/apikey': { title: '', view: viewApiKey }
 };
 
 function render() {
@@ -865,6 +859,9 @@ function render() {
   } else if (hash.startsWith('#/plan/')) {
     const id = hash.split('/')[2];
     page = { view: () => viewPlanDetail(id) };
+    title = '';
+  } else if (/^#\/(incompat|risk|waste|gas|prep|control)(\/|$)/.test(hash)) {
+    page = { view: () => window.TOOLS_ROUTE(hash) };
     title = '';
   } else {
     page = PAGES[hash] || { view: () => viewMissing('页面不存在') };
@@ -894,6 +891,12 @@ function render() {
   if (hash.startsWith('#/plan/')) bindPlanDetail(hash.split('/')[2]);
   if (window.bindToolPage) window.bindToolPage(hash);
   if (hash.startsWith('#/online/')) window.PubChem.render(hash.split('/')[2]);
+
+  /* 固定底部操作条移出页面容器：
+     .page-enter 的入场动画会创建包含块，导致 position:fixed 相对页面而非视口 */
+  document.querySelectorAll('body > .tool-foot').forEach(el => el.remove());
+  document.querySelectorAll('#view .tool-foot').forEach(el => document.body.appendChild(el));
+
   window.scrollTo(0, 0);
 }
 
