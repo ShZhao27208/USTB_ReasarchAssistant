@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F3EC">
+  <meta name="description" content="贝壳研助手 · 实验室个体防护数据库。化学品危害检索、配伍禁忌、危废相容、气体性质、配制计算与管制名录，附专业约束的 AI 安全问答。">
+  <title>贝壳研助手 · 实验室个体防护数据库</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C0392B' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M9 3h6M10 3v6L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9V3'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <div class="app" id="app"></div>
+
+  <nav class="tabbar">
+    <a class="tab active" data-tab="home" href="#/home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 3h6M10 3v6L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9V3"/>
+        <path d="M7 15h10"/>
+      </svg>
+      <span class="tab-label">化学品</span>
+    </a>
+    <a class="tab" data-tab="ai" href="#/ai">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8"/>
+      </svg>
+      <span class="tab-label">AI</span>
+    </a>
+    <a class="tab" data-tab="mine" href="#/mine">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21a8 8 0 0 1 16 0"/>
+      </svg>
+      <span class="tab-label">我的</span>
+    </a>
+  </nav>
+
+  <script src="assets/js/config.js"></script>
+  <!-- 可选本地密钥覆盖；文件不存在时静默跳过，不影响运行 -->
+  <script src="assets/js/config.local.js" onerror="this.remove()"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/data-tools.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ai.js"></script>
+  <script src="assets/js/pubchem.js"></script>
+  <script src="assets/js/tools.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

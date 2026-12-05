@@ -1,0 +1,12 @@
+# 密钥与本地文件，不提交
+assets/js/config.local.js
+
+# 本地预览截图
+_preview_*.png
+_t_*.png
+
+# 系统与编辑器
+__pycache__/
+.DS_Store
+Thumbs.db
+node_modules/
